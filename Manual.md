@@ -59,6 +59,7 @@ etc the list goes on
 
 ## Bathymetry/topography files
 ### Masking 
+## Boundaries
 ## Bottom friction
 ## Output variables
 ## Rivers and Area discharge
