@@ -10,18 +10,17 @@ Model parameters can be modified in the file by specifying the parameter name, t
     
     #You can also leave blank lines
     
-    # You can use the traditional XBeach way of specifying the parameter
-    # Remenber that you can only put one parameter per line
-    gamma = 0.4
+    # You can only put one parameter per line
+    bathy = mybathyfile.nc
     #Any number of leading space or space between the parameter name and the equal sign will be accepted. Tabs are not 
     acceptable
-         beta       =      0.15
+         theta       =      1.0
     #Obviously you have to put the right name down (spelling and case sensitive) otherwise the line will be ignored
-    bbeettaa = 0.22
+    tteettaa = 1.22
     
-    #If you want to add a comment at the end of a line with a parameter you can do it after putting a semi column
-    n = 9; Was 10 before
+    #If you want to add a comment at the end of a line with a parameter you can do it after putting a semi column e.g.:
+    CFL = 9; Was 0.5 but I don't know what I'm doing
     
-    #XBGPU has only one required parameter and that is the bathymetry grid name
+    #The model has only one required parameter and that is the (level 0) bathymetry grid name
  
 ### List of Parameters
