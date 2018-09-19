@@ -24,11 +24,41 @@ Model parameters can be modified in the file by specifying the parameter name, t
     
     #The model has only one required parameter and that is the (level 0) bathymetry grid name
  
-### List of Parameters
+## List of Parameters
 Remember that the only required parameter to run the model is the bathymetry file. but if you want to run something fun you will need to specify boundary condition and or initial conditions. A list of the parameter:
 
 | Parameter                       | Definition          | Default Value  |
 | ------------------------ |:---------------------------------------:| -------------------:|
 | bathy (or depfile)       | Bathy file name. See below for details  | _No Default values_ |
 | gpudevice (or GPUDEVICE) | Define which GPU device to use (use -1 for CPU)     |   0 (default GPU)     |
-| zebra stripes                   | are neat            |    $1          |
+| doubleprecision    |  if == 1 use double precision solver and math otherwise use float (much faster)  |    0  |
+| eps    |  model drying height [m]  |    0.0001  |
+| cf    |  model bottom friction (see below for details)  |    0.0001  |
+| Cd    |  Wind drag coefficient  |    0.002  |
+| mask    |  remove blocks from computation where the bathy/topo is larger than mask value (default no area are masked). see below for more details  |    9999.0  |
+| CFL    |  CFL criterium between 0 and 1. Higher values may make the model unstable  |    0.5  |
+| outputtimestep (or  outtimestep)  |  time step between model output in s  |    0.0 (no output)  |
+| endtime    |  time when the model stops s  |    0.0 (model will initialise but not run)  |
+| totaltime    |  time at the start of the model s  |    0.0  |
+| outfile    |  netcdf output file name (if the file already exist a number will be appended to the filename and no file will be overwritten)  |    Output.nc  |
+| outvars   |  List (comma separated) of variable to output to the netcdf file See below for details |    no variable  |
+| TSOfile    |  Filename for timeseries output  |    Broken  |
+| TSOnodes    |  Location for timeseries output  |    Broken  |
+| river |  5 parameters (comma separated) to define Point/area discharge in  the model see below for details |No rivers  |
+| resetmax    | if ==1 reset max variables after each output  |  0  |
+| leftbndfile    | Specify file holding water level timeseries to apply on the left boundary  |  No file  |
+| rightbndfile    | Specify file holding water level timeseries to apply on the right boundary  |  No file  |
+| botbndfile    | Specify file holding water level timeseries to apply on the bottom boundary  |  No file  |
+| topbndfile    | Specify file holding water level timeseries to apply on the top boundary  |  No file  |
+| left    | Specify left boundary type (see below for details) |  1  |
+| right    | Specify left boundary type (see below for details) |  1  |
+| bot    | Specify left boundary type (see below for details) |  1  |
+| top    | Specify left boundary type (see below for details) |  1  |
+etc the list goes on
+
+
+## Bathymetry/topography files
+### Masking 
+## Bottom friction
+## Output variables
+## Rivers and Area discharge
