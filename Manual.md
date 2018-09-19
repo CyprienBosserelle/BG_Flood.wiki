@@ -7,9 +7,10 @@ Model parameters can be modified in the file by specifying the parameter name, t
 
     #My Dummy BG_param files
     #Any lines starting with the Hash tag will be ignored
-    
     #You can also leave blank lines
     
+    # Parameter order does not really matter but if you specify a parameter twice the first value will be overwritten
+
     # You can only put one parameter per line
     bathy = mybathyfile.nc
     #Any number of leading space or space between the parameter name and the equal sign will be accepted. Tabs are not 
@@ -24,3 +25,10 @@ Model parameters can be modified in the file by specifying the parameter name, t
     #The model has only one required parameter and that is the (level 0) bathymetry grid name
  
 ### List of Parameters
+Remember that the only required parameter to run the model is the bathymetry file. but if you want to run something fun you will need to specify boundary condition and or initial conditions. A list of the parameter:
+
+| Parameter        | Definition          | Default Value  |
+| ---------------- |:-------------------:| --------------:|
+| col 3 is         | right-aligned       | $1600 |
+| col 2 is         | centered            |   $12 |
+| zebra stripes    | are neat            |    $1 |
