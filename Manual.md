@@ -56,11 +56,12 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | top    | Specify top boundary type (see below for details) |  1  |
 | nx    | Initial/input grid size (number of nodes) in x direction |  0  |
 | ny    | Initial/input grid size (number of nodes) in y direction |  1  |
-| dx    | Initial/input grid resolution ([m] for metric grid  or [decimal degree] for spherical grids) |  0  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
+| dx    | Initial/input grid resolution ([m] for metric grid  or [decimal degree] for spherical grids) |  0.0  |
+| grdalpha    | Definition |  default value  |
+| xo    | grid origin in x direction [m] or [decimal degree] if spherical ==1 |  0.0  |
+| yo    | grid origin in y direction [m] or [decimal degree] if spherical ==1 |  0.0  |
+| g    | acceleration of gravity [m/s2]|  9.81  |
+| rho    | fluid density [kg/m3] |  1025.0  |
 | Parameter    | Definition |  default value  |
 
 etc the list goes on
