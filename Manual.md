@@ -57,7 +57,7 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | nx    | Initial/input grid size (number of nodes) in x direction |  0  |
 | ny    | Initial/input grid size (number of nodes) in y direction |  1  |
 | dx    | Initial/input grid resolution ([m] for metric grid  or [decimal degree] for spherical grids) |  0.0  |
-| grdalpha    | Definition |  default value  |
+| grdalpha    | grid rotation [degrees clockwise of North for Y axis] |  0.0  |
 | xo    | grid origin in x direction [m] or [decimal degree] if spherical ==1 |  0.0  |
 | yo    | grid origin in y direction [m] or [decimal degree] if spherical ==1 |  0.0  |
 | g    | acceleration of gravity [m/s2]|  9.81  |
