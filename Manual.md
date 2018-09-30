@@ -51,9 +51,9 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | botbndfile    | Specify file holding water level timeseries to apply on the bottom boundary  |  No file  |
 | topbndfile    | Specify file holding water level timeseries to apply on the top boundary  |  No file  |
 | left    | Specify left boundary type (see below for details) |  1  |
-| right    | Specify left boundary type (see below for details) |  1  |
-| bot    | Specify left boundary type (see below for details) |  1  |
-| top    | Specify left boundary type (see below for details) |  1  |
+| right    | Specify right boundary type (see below for details) |  1  |
+| bot    | Specify bottom boundary type (see below for details) |  1  |
+| top    | Specify top boundary type (see below for details) |  1  |
 etc the list goes on
 
 
