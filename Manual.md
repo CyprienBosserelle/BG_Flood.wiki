@@ -63,15 +63,19 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | g    | acceleration of gravity [m/s2]|  9.81  |
 | rho    | fluid density [kg/m3] |  1025.0  |
 | smallnc    | Flag for saving output as short integer. This reduces the size of output file (see scalefactor and addoffset below) |  1  |
-| scalefactor    | Scalefactor applied to output before saving as short integer. `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)`  |  0.01  |
-| addoffset    | Definition |  0.0  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
-| Parameter    | Definition |  default value  |
+| scalefactor    | Scale factor applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)`  |  0.01  |
+| addoffset    | Offset applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)` |  0.0  |
+| posdown    | switch to tell the modle that input grid is positive down. if podown==1 the input grid will be multiplied by -1.0 to transform to positive up |  0  |
+| initzs (or zsinit)    | Initial water level. The initial water level is calculated as a inverse distance to the value at the boundary use this parameter to define the initial water level if no boundaries or hotstart file are specified (e.g. for a lake) |  -999  |
+| hotstartfile    | Netcdf file containing initial conditions either or a combination of u ,v ,zs ,hh and/or zb |  no file  |
+| deformfile    | Netcdf file containing initial deformation from a tsunami. this deformation is applied to both the topography and water levels (Not Yet Implemented)  |  no file  |
+| hotstep    | Step (in the time dimension?) to read hotstart condition in hotstart file. |  0 (i.e. first)  |
+| spherical    | switch to run the model in spherical (geographical) coordinates. This implies that the computation will occur in double precision  |  0  |
+| Radius    | Earth radius used to calculate spherical grid corrections [m] |  6371220.0  |
+| frictionmodel    | Flag to tell the model which friction model is used. 1: Quadratic (is cf is fixed); 2: Smart 2017 manning style bottom friction safe for very shallow water (in this case the parameter cf is actually z0) |  0  |
+| cfmap or roughnessmap    | Input grid of  either cf or z0 values (the same dimension as the input bathymetry) |  default value  |
+| windfiles   | Wind forcing files containing wind speed in u and v direction. See below for details |  no files  |
+| atmpfile    | Atmospheric forcing file (in netcdf format) containing atmospheric pressure in Pa.  |  no file  |
 
 etc the list goes on
 
