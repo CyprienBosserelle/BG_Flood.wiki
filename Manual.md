@@ -62,6 +62,15 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | yo    | grid origin in y direction [m] or [decimal degree] if spherical ==1 |  0.0  |
 | g    | acceleration of gravity [m/s2]|  9.81  |
 | rho    | fluid density [kg/m3] |  1025.0  |
+| smallnc    | Flag for saving output as short integer. This reduces the size of output file (see scalefactor and addoffset below) |  1  |
+| scalefactor    | Scalefactor applied to output before saving as short integer. `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)`  |  0.01  |
+| addoffset    | Definition |  0.0  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
 | Parameter    | Definition |  default value  |
 
 etc the list goes on
