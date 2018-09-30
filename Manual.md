@@ -54,6 +54,15 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | right    | Specify right boundary type (see below for details) |  1  |
 | bot    | Specify bottom boundary type (see below for details) |  1  |
 | top    | Specify top boundary type (see below for details) |  1  |
+| nx    | Initial/input grid size (number of nodes) in x direction |  0  |
+| ny    | Initial/input grid size (number of nodes) in y direction |  1  |
+| dx    | Initial/input grid resolution ([m] for metric grid  or [decimal degree] for spherical grids) |  0  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+| Parameter    | Definition |  default value  |
+
 etc the list goes on
 
 
