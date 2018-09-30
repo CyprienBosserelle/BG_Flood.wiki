@@ -76,8 +76,9 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | cfmap or roughnessmap    | Input grid of  either cf or z0 values (the same dimension as the input bathymetry) |  default value  |
 | windfiles   | Wind forcing files containing wind speed in u and v direction. See below for details |  no files  |
 | atmpfile    | Atmospheric forcing file (in netcdf format) containing atmospheric pressure in Pa.  |  no file  |
+| Pa2m    | Conversion between atmospheric pressure changes to water level changes  |  0.00009916  |
+| Paref    | Reference atmospheric pressure in Pa.  |  10130.0  |
 
-etc the list goes on
 
 
 ## Bathymetry/topography files
