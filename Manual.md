@@ -94,7 +94,11 @@ Remember that the only required parameter to run the model is the bathymetry fil
 
 
 ## Bathymetry/topography files
-Input bathymetry data as a regular grid using `.asc`, `.nc`, `.md`. the correct way of reading the file will be dedicated by the file extension. For `.nc` (netcdf) files you can specify the name of the variable in the file as: `mybathyfile.nc?myvar` (will look for `zb` if none are specified). 
+Input bathymetry data as a regular grid using `.asc`, `.nc`, `.md`. This is a required parameter that ultimately also defines the extend of the model domain and model resolution.
+
+`bathy = My_bathy_file.asc`
+
+the correct way of reading the file will be dedicated by the file extension. For `.nc` (netcdf) files you can specify the name of the variable in the file as: `mybathyfile.nc?myvar` (will look for `zb` if none are specified). 
 
 This input file is critical as it defines the extent of the model grid and the base resolution in the model. (The model is not adaptive yet but this is still relevant for the extent of the model.)
 
