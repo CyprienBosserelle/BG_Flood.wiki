@@ -2,7 +2,7 @@
   * [`BG_param.txt`](#-bg-paramtxt-)
     + [How to use the `BG_param.txt` file](#how-to-use-the--bg-paramtxt--file)
   * [List of Parameters](#list-of-parameters)
-  * [Bathymetry/topography files](#bathymetry-topography-files)
+  * [Bathymetry/topography files](#bathymetrytopography-files)
     + [Masking](#masking)
   * [Boundaries](#boundaries)
   * [Bottom friction](#bottom-friction)
