@@ -94,9 +94,15 @@ Remember that the only required parameter to run the model is the bathymetry fil
 
 
 ## Bathymetry/topography files
-Input bathymetry data as a regular grid using `.asc`, `.nc`, `.md` file format.
+Input bathymetry data as a regular grid using `.asc`, `.nc`, `.md`. the correct way of reading the file will be dedicated by the file extension. For `.nc` (netcdf) files you can specify the name of the variable in the file as: `mybathyfile.nc?myvar` (will look for `zb` if none are specified). 
 
-### Masking 
+This input file is critical as it defines the extent of the model grid and the base resolution in the model. (The model is not adaptive yet but this is still relevant for the extent of the model.)
+
+### Masking
+Parts of the input bathymetry can be masked and excluded from the computation. The model extent (and locations of side boundaries) will remain the same but entire blocks can be removed from the computational memory. These area will appear as NaN in the output file. The input grid is first devided in blocks of 16x16. If all the value within a block exceed the mask value (9999 as default) then that block is excluded from memory and no computation will occur there.
+
+There are no fancy treatment of the boundaries of masked blocks so it is safer to select a mask threshold (`mask`) to keep most of the masked are dry. if water tries to cross to a masked block, The boundary of blocks are treated as Neumann (no gradient) boundaries so the bathymetry of the 2 cells adjacent to a masked block are set to the same value (the value of the second cell removed from the masked block). 
+
 ## Boundaries
 ## Bottom friction
 ## Output variables
