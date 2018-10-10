@@ -94,6 +94,8 @@ Remember that the only required parameter to run the model is the bathymetry fil
 
 
 ## Bathymetry/topography files
+Input bathymetry data as a regular grid using `.asc`, `.nc`, `.md` file format.
+
 ### Masking 
 ## Boundaries
 ## Bottom friction
