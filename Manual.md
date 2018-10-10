@@ -1,3 +1,15 @@
+- [Input Parameters](#input-parameters)
+  * [`BG_param.txt`](#-bg-paramtxt-)
+    + [How to use the `BG_param.txt` file](#how-to-use-the--bg-paramtxt--file)
+  * [List of Parameters](#list-of-parameters)
+  * [Bathymetry/topography files](#bathymetry-topography-files)
+    + [Masking](#masking)
+  * [Boundaries](#boundaries)
+  * [Bottom friction](#bottom-friction)
+  * [Output variables](#output-variables)
+  * [Rivers and Area discharge](#rivers-and-area-discharge)
+
+
 # Input Parameters
 ## `BG_param.txt`
 All the model input are controlled by the BG_param.txt file. It is a simple text file that contain the parameters of the model that the user wishes to change.
