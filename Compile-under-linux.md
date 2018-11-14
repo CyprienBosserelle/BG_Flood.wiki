@@ -15,7 +15,7 @@ NVCC          := nvcc -ccbin $(HOST_COMPILER)
 The code can compile for multiple GPU architecture but later compiler do not support old GPU (2.0 is no longer supported)
 remove unsupported architecture in line 213 of the makefile
 
-then just type make
+then just type `make`
 
 many warning will show up but that is OK.
 
