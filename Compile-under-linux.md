@@ -1,9 +1,9 @@
 Make sure you have latest cuda, g++ installed
 
 e.g. 
-sudo apt-get install nvidia-cuda-dev
-sudo apt-get install gcc
-sudo apt-get install libnetcdf-dev
+    sudo apt-get install nvidia-cuda-dev
+    sudo apt-get install g++
+    sudo apt-get install libnetcdf-dev
 
 
 do a quick comand line test to see if nvcc (cuda compiler) is available from here
