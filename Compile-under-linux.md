@@ -1,4 +1,4 @@
-Make sure you have latest cuda, g++ installed
+Make sure you have latest cuda, g++ and netcdf libraries installed
 
 e.g. 
 
@@ -9,7 +9,7 @@ e.g.
 
 do a quick comand line test to see if nvcc (cuda compiler) is available from here
 If not, You may need to modify the cuda path in the makefile (line 155)
-NVCC          := nvcc -ccbin $(HOST_COMPILER)
+`NVCC          := nvcc -ccbin $(HOST_COMPILER)`
 
 
 The code can compile for multiple GPU architecture but later compiler do not support old GPU (2.0 is no longer supported)
