@@ -1,8 +1,11 @@
 Make sure you have latest cuda, g++ installed
 
 e.g. 
-`    sudo apt-get install nvidia-cuda-dev
+
+`sudo apt-get install nvidia-cuda-dev
+
     sudo apt-get install g++
+
     sudo apt-get install libnetcdf-dev
 `
 
