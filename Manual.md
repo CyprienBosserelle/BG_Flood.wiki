@@ -25,6 +25,8 @@ Model parameters can be modified in the file by specifying the parameter name, t
 
     # You can only put one parameter per line
     bathy = mybathyfile.nc
+
+
     #Any number of leading space or space between the parameter name and the equal sign will be accepted. Tabs are not 
     acceptable
          theta       =      1.0
