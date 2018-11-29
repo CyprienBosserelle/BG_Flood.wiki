@@ -110,6 +110,11 @@ Parts of the input bathymetry can be masked and excluded from the computation. T
 There are no fancy treatment of the boundaries of masked blocks so it is safer to select a mask threshold (`mask`) to keep most of the masked are dry. if water tries to cross to a masked block, The boundary of blocks are treated as Neumann (no gradient) boundaries so the bathymetry of the 2 cells adjacent to a masked block are set to the same value (the value of the second cell removed from the masked block). 
 
 ## Boundaries
+Four type of boundaries can be applied at the edge of the model. By default neumann (no perpendicular gradient) is applied. all options are 
+0. No slip (wall)
+1. Neumann
+2. dirichlets (water level )
+3. Absorbing
 ## Bottom friction
 ## Output variables
 ## Rivers and Area discharge
