@@ -7,6 +7,8 @@ e.g.
     sudo apt-get install libnetcdf-dev
 
 
+Also make sure the driver being used is the NVidia driver!
+
 do a quick comand line test to see if nvcc (cuda compiler) is available from here
 If not, You may need to modify the cuda path in the makefile (line 155)
 `NVCC          := nvcc -ccbin $(HOST_COMPILER)`
