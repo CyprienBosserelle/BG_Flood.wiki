@@ -40,7 +40,7 @@ This is a basic but common test to verify the integrity of the model equations. 
 ### Settings
 
 ### Results
-
+![Rain on grid model vs measured fluxes](https://github.com/CyprienBosserelle/Basil_Cart_StV/blob/master/Examples/Rain_Cea2008/Results/test_Rainongrid.png)
 # Examples
 ## 2010 Maule tsunami propagation
 
