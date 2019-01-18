@@ -12,7 +12,7 @@ The master branch is at stage 3 of development with 5 stage planned as below
 # How to use the model
 * [Manual](Manual)
 * Tutorial
-* [Example](Example)
+* [Examples](Examples)
 
 # How to use/change the code
 * Code map
