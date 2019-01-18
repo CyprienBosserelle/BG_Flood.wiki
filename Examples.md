@@ -1,5 +1,13 @@
 # Verification
 ## Gaussian wave verification
+### Goal
+Check that the solution produces symmetrical results
+
+### Settings
+
+
+### Result
+
 
 ## Conical Island test case
 
