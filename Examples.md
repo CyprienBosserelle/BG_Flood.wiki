@@ -28,9 +28,9 @@ This is a basic but common test to verify the integrity of the model equations. 
 ### Results
 ![](https://github.com/CyprienBosserelle/Basil_Cart_StV/blob/master/Examples/Monai/Results/newbathy3_Gauges.png)
 ### Run times
-
-|GPU|Quadro K620|other GPU|
-|Runtime|27s| XX|
+| GPU | Quadro K620 | other GPU |
+| ------------- |:-------------:| -----:|
+| **Runtime** | 27s | XX |
 
 ## Rain-on-grid
 ### Goals
