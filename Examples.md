@@ -23,6 +23,11 @@ This is a basic but common test to verify the integrity of the model equations. 
 ### Goals
 * Check Boundary forcing
 * Check wave propagation and runup on complex topography against experimental data
+### Settings
+
+### Results
+
+### Run times
 
 ## Rain-on-grid
 ### Goals
