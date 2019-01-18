@@ -26,7 +26,7 @@ This is a basic but common test to verify the integrity of the model equations. 
 ### Settings
 
 ### Results
-
+![](https://github.com/CyprienBosserelle/Basil_Cart_StV/blob/master/Examples/Monai/Results/newbathy3_Gauges.png)
 ### Run times
 
 ## Rain-on-grid
