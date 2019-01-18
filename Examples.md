@@ -37,6 +37,9 @@ This is a basic but common test to verify the integrity of the model equations. 
 * Check rainfall forcing
 * Check model mass conservation
 * Compare model performance to experimental data
+### Settings
+
+### Results
 
 # Examples
 ## 2010 Maule tsunami propagation
