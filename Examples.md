@@ -29,7 +29,7 @@ This is a basic but common test to verify the integrity of the model equations. 
 Model behaves similar to other codes and ca reproduce the bulk of the tsunami waves. 
 
 skill assessment:
-Single precision
+### Single precision
 
 | ------------- | RMS error (m) | Will-corr | BSS | 
 | ------------- |:-------------:|  --------:| -----:|
@@ -37,12 +37,20 @@ Single precision
 | Gauge 2 | 0.003735 | 0.965899 | 0.870943 |
 | Gauge 3 | 0.003284 | 0.976699 | 0.884080 |
 
+### Double precision
+| ------------- | RMS error (m) | Will-corr | BSS | 
+| ------------- |:-------------:|  --------:| -----:|
+| Gauge 1 | 0.003391 | 0.978039 | 0.910981 |
+| Gauge 2 | 0.003733 | 0.965948 | 0.871093 |
+| Gauge 3 | 0.003283 | 0.976704 | 0.884097 |
+
+
 ![](https://github.com/CyprienBosserelle/Basil_Cart_StV/blob/master/Examples/Monai/Results/newbathy3_Gauges.png)
 ### Run times
 | GPU | Quadro K620 | GeForce GTS 450 |other GPU |
 | ------------- |:-------------:| -----:| -----:|
 | **Single Precision (s)** | 27 | 20 | XX |
-| **Double Precision (s)** | XX | XX | XX |
+| **Double Precision (s)** | XX | 34 | XX |
 
 ## Rain-on-grid
 ### Goals
