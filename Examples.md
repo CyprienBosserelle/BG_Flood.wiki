@@ -39,10 +39,10 @@ Single precision
 
 ![](https://github.com/CyprienBosserelle/Basil_Cart_StV/blob/master/Examples/Monai/Results/newbathy3_Gauges.png)
 ### Run times
-| GPU | Quadro K620 | other GPU |
-| ------------- |:-------------:| -----:|
-| **Single Precision** | 27s | XX |
-| **Double Precision** | XX | XX |
+| GPU | Quadro K620 | GeForce GTS 450 |other GPU |
+| ------------- |:-------------:| -----:| -----:|
+| **Single Precision (s)** | 27 | 20 | XX |
+| **Double Precision (s)** | XX | XX | XX |
 
 ## Rain-on-grid
 ### Goals
