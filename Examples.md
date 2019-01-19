@@ -30,8 +30,9 @@ Model behaves similar to other codes and ca reproduce the bulk of the tsunami wa
 
 skill assessment:
 Single precision
-| ----- | RMS error (m) | Will-corr | BSS | 
-| ------------- |:-------------:|  -----:| -----:|
+
+| ------------- | RMS error (m) | Will-corr | BSS | 
+| ------------- |:-------------:|  --------:| -----:|
 | Gauge 1 | 0.003391 | 0.978040 | 0.910979 |
 | Gauge 2 | 0.003735 | 0.965899 | 0.870943 |
 | Gauge 3 | 0.003284 | 0.976699 | 0.884080 |
