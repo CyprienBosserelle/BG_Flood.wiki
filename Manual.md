@@ -56,8 +56,8 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | totaltime    |  time at the start of the model s  |    0.0  |
 | outfile    |  netcdf output file name (if the file already exist a number will be appended to the filename and no file will be overwritten)  |    Output.nc  |
 | outvars   |  List (comma separated) of variable to output to the netcdf file See below for details |    no variable  |
-| TSOfile    |  Filename for timeseries output  |    Broken  |
-| TSOnodes    |  Location for timeseries output  |    Broken  |
+| TSOfile    |  Filename for timeseries output  |    no output  |
+| TSOnodes    |  Location for timeseries output  |    no nodes  |
 | river |  5 parameters (comma separated) to define Point/area discharge in  the model see below for details |No rivers  |
 | resetmax    | if ==1 reset max variables after each output  |  0  |
 | leftbndfile    | Specify file holding water level timeseries to apply on the left boundary  |  No file  |
