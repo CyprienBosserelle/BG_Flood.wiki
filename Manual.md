@@ -117,11 +117,38 @@ Four type of boundaries can be applied at the edge of the model. By default neum
 3. Absorbing
 ## Bottom friction
 ## Output variables
+
+### Snapshot outputs
 | Parameter                 | Definition          |     Unit         |
 | ------------------------ |:----------------:|---------------------:|
-| uu       | U  velocity (at cell center) zonal velocity positive right |
-| vv       | V  velocity (at cell center) meridional velocity positive right [m/s]|
-| hh       | water depth at cell center [m/s] |
-| zs       | V  velocity (at cell center) meridional velocity positive right |
-| zb       | V  velocity (at cell center) meridional velocity positive right |
+| uu       | U  velocity (at cell center) zonal velocity positive right | [m/s] |
+| vv       | V  velocity (at cell center) meridional velocity positive right | [m/s] |
+| vort       | Vorticity | [rotation/s] |
+| hh       | water depth at cell center | [m] |
+| zs       | Water level elevation above datum | [m] |
+| zb       | Topography elevation above datum  | [m] |
+
+### Mean/averaged output between output steps
+This is for averaging variables in between output steps, useful for mean tidal flow calculation that averages out vortices. The average time is `outtimestep`
+
+| Parameter                 | Definition          |     Unit         |
+| ------------------------ |:----------------:|---------------------:|
+| uumean       | Averaged U  velocity (at cell center) zonal velocity positive right | [m/s] |
+| vvmean       | Averaged V  velocity (at cell center) meridional velocity positive right | [m/s] |
+| hhmean       | Averaged water depth at cell center | [m] |
+| zsmean       | Averaged Water level elevation above datum | [m] |
+
+### Max output
+The max can be calculated for the overall simulation (default) or between output steps (`resetmax = 1;`)
+This is for averaging variables in between output steps, useful for mean tidal flow calculation that averages out vortices. The average time is `outtimestep`
+
+| Parameter                 | Definition          |     Unit         |
+| ------------------------ |:----------------:|---------------------:|
+| uumax       | Maximum U  velocity (at cell center) zonal velocity positive right | [m/s] |
+| vvmax       | Maximum V  velocity (at cell center) meridional velocity positive right | [m/s] |
+| hhmax       | Maximum water depth at cell center | [m] |
+| zsmax     | Maximum Water level elevation above datum | [m] |
+
+
+
 ## Rivers and Area discharge
