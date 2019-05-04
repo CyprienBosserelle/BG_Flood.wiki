@@ -117,4 +117,11 @@ Four type of boundaries can be applied at the edge of the model. By default neum
 3. Absorbing
 ## Bottom friction
 ## Output variables
+| Parameter                 | Definition          |     Unit         |
+| ------------------------ |:----------------:|---------------------:|
+| uu       | U  velocity (at cell center) zonal velocity positive right |
+| vv       | V  velocity (at cell center) meridional velocity positive right [m/s]|
+| hh       | water depth at cell center [m/s] |
+| zs       | V  velocity (at cell center) meridional velocity positive right |
+| zb       | V  velocity (at cell center) meridional velocity positive right |
 ## Rivers and Area discharge
