@@ -8,10 +8,17 @@ This is a basic but common test to verify the integrity of the model equations. 
 * Check performance of absorbing boundaries
 
 ### Settings
+#### You will need:
+* Flat bottom bathymetry file. (jl script; Matlab script; download the file) 
+* Boundary file(s) (only one is used in the example below)
+* Hotstart file. here only water level is needed to hotstart the water surface (zs)
 
+#### BG_param.txt
+ 
 
 ### Result
 
+### Run times
 
 ## Conical Island test case
 ### Goals
