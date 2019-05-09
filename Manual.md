@@ -132,6 +132,7 @@ Water level boundary file are needed to type 2 nd 3 boundaries. The files are 2 
 
 #### Uniform boundary file
 For uniform boundary condition (along the boundary axis) the files needs to be 2 column:
+
     # Water level boundary
     0.0  1.2
     3600.0  1.2
@@ -163,7 +164,11 @@ Here is an example with 3 water level column:
 In this case both near and far end of the boundary axis will remain zero and the center of the boundary axis will be 1.2m. 
 
 ## Bottom friction
+Bottom friction is applied implicitly in the model (applied to velocities after momentum and continuity equations are solved). There are 3 friction equations implemented :
 
+0. Quadratic
+1. Smart
+-1. Mannings
 
 ## Output variables
 
