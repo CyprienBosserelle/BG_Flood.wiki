@@ -141,21 +141,25 @@ For uniform boundary condition (along the boundary axis) the files needs to be 2
     
 #### Variable boundary file
 For Variable boundary condition (along the boundary axis) the files needs to be 3+ columns. The boundary axis is then divided by the number of boundary column and the water level is interpolated between location. for example:
+
     # Water level boundary
     0.0  1.2 0.0
     3600.0  1.2 0.0
     36000.0  1.22 0.0
     36060.0  1.25 0.0
     36120.0  1.24 0.0
+
 Here the the water level on the near-end of the boundary (left for bottom and top bnds; bottom for left and right bnds) axis will vary between 1.2 and 1.25 but the far-end (right for bottom and top bnd and top for left and right bnds) will remain constant at 0.0.
 
-Here is an example with 3 water level column
+Here is an example with 3 water level column:
+
      # Water level boundary
     0.0 0.0 1.2 0.0
     3600.0 0.0 1.2 0.0
     36000.0 0.0 1.2 0.0
     36060.0 0.0 1.2 0.0
     36120.0 0.0 1.2 0.0 
+
 In this case both near and far end of the boundary axis will remain zero and the center of the boundary axis will be 1.2m. 
 
 ## Bottom friction
