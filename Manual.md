@@ -174,6 +174,13 @@ Bottom friction is applied implicitly in the model (applied to velocities after 
 
 For non-uniform friction parameter use the keyword  `cfmap` or `roughnessmap` and assign an `.asc` or `.nc` file. for nc files you may need to supply the netcdf variable name. e.g. `cfmap=final_rough.nc?zo`. 
 
+## Rivers and Area discharge
+At this stage river can only be added to the model as a vertical discharge where the water is added to a square on the model with no velocity.
+To add rivers add a line per river with the parameters: `river = Fluxfile,xstart,xend,ystart,yend;` where `Fluxfile` is a 2 column text file containing time and dicharge in m3/s; `xstart` is the left coordinate of the square where the vertical discharge is applied, `xend` is the right coordinate of the square, `ystart` is the bottom coordinate of the square and `yend` is the top coordinate of the square. Example:
+
+    river = Votualevu_R.txt,1867430,1867455,3914065,3914090;
+    river = Mulomulo_R.txt,1867052,1867072,3911853,3911873;
+
 ## Output variables
 
 ### Snapshot outputs
@@ -209,4 +216,3 @@ This is for averaging variables in between output steps, useful for mean tidal f
 
 
 
-## Rivers and Area discharge
