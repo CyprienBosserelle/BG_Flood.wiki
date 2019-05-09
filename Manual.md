@@ -164,11 +164,15 @@ Here is an example with 3 water level column:
 In this case both near and far end of the boundary axis will remain zero and the center of the boundary axis will be 1.2m. 
 
 ## Bottom friction
-Bottom friction is applied implicitly in the model (applied to velocities after momentum and continuity equations are solved). There are 3 friction equations implemented :
+Bottom friction is applied implicitly in the model (applied to velocities after momentum and continuity equations are solved). There are 3 friction equations implemented defined in `BG_param.txt` as `frictionmodel = `:
 
-0. Quadratic
-1. Smart
--1. Mannings
+* 0 Quadratic
+* 1 Smart
+* -1 Mannings
+
+`frictionmodel = 0` (i.e. Quadratic friction is the default with a uniform friction coefficient `cf = 0.001`. If a uniform friction is required add `cf=` to your `BG_param.txt` with the desired value. `cf` keyword is also used for the z0 of Smart formulation and n of the manning formulation. 
+
+For non-uniform friction parameter use the keyword  `cfmap` or `roughnessmap` and assign an `.asc` or `.nc` file. for nc files you may need to supply the netcdf variable name. e.g. `cfmap=final_rough.nc?zo`. 
 
 ## Output variables
 
