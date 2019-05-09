@@ -110,12 +110,57 @@ Parts of the input bathymetry can be masked and excluded from the computation. T
 There are no fancy treatment of the boundaries of masked blocks so it is safer to select a mask threshold (`mask`) to keep most of the masked are dry. if water tries to cross to a masked block, The boundary of blocks are treated as Neumann (no gradient) boundaries so the bathymetry of the 2 cells adjacent to a masked block are set to the same value (the value of the second cell removed from the masked block). 
 
 ## Boundaries
-Four type of boundaries can be applied at the edge of the model. By default neumann (no perpendicular gradient) is applied. all options are 
+Four type of boundaries can be applied at the edge of the model. By default neumann (no perpendicular gradient) is applied. 
+
+
 0. No slip (wall)
 1. Neumann
 2. dirichlets (water level )
-3. Absorbing
+3. Absorbing (only 1D/perpendicular absorbion is implemented)
+4. ~~ 2D Absorbing~~ (Not implemented yet)
+
+For Boundary type 2 and 3 (Dirichlet and Absorbing) the level at the boundary level is imposed from a file so a file needs to be sepcified:
+
+    left = 1;
+    right = 3;
+    rightbndfile = mybndfile.txt
+    top = 3;
+    topbndfile = mybndfile.txt
+
+### Boundary file (for type 2 or 3)
+Water level boundary file are needed to type 2 nd 3 boundaries. The files are 2 (or more) column one with time in the first column and water level is the other(s). Note that the time step in the file doesn't need to be constant. The model will linearly interpolated between steps in the file. The file can be either comma separated or tab separated. This is automatically detected.
+
+#### Uniform boundary file
+For uniform boundary condition (along the boundary axis) the files needs to be 2 column:
+    # Water level boundary
+    0.0  1.2
+    3600.0  1.2
+    36000.0  1.22
+    36060.0  1.25
+    36120.0  1.24
+    
+#### Variable boundary file
+For Variable boundary condition (along the boundary axis) the files needs to be 3+ columns. The boundary axis is then divided by the number of boundary column and the water level is interpolated between location. for example:
+    # Water level boundary
+    0.0  1.2 0.0
+    3600.0  1.2 0.0
+    36000.0  1.22 0.0
+    36060.0  1.25 0.0
+    36120.0  1.24 0.0
+Here the the water level on the near-end of the boundary (left for bottom and top bnds; bottom for left and right bnds) axis will vary between 1.2 and 1.25 but the far-end (right for bottom and top bnd and top for left and right bnds) will remain constant at 0.0.
+
+Here is an example with 3 water level column
+     # Water level boundary
+    0.0 0.0 1.2 0.0
+    3600.0 0.0 1.2 0.0
+    36000.0 0.0 1.2 0.0
+    36060.0 0.0 1.2 0.0
+    36120.0 0.0 1.2 0.0 
+In this case both near and far end of the boundary axis will remain zero and the center of the boundary axis will be 1.2m. 
+
 ## Bottom friction
+
+
 ## Output variables
 
 ### Snapshot outputs
