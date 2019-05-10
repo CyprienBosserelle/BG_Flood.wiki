@@ -34,19 +34,19 @@ Below is a Julia script to make the bathymetry.
     gmtwrite("bathy.asc", G; id="ef");
 
 The result is a grid domain looking like this:
-
+![Bathy file](https://github.com/CyprienBosserelle/BG/blob/development/Examples/Jet/bathy_jet.png)
 You can also use the bathy.asc file in the example folder.
 
 ## Make Bnd files
 We are going to set the water level to 0.0m on the right and 1.0 on the left and keep it constant. To dio that we create 2 files `right.txt` and `left.bnd`
 
-###`right.bnd`
+### `right.bnd`
 
     # This is the right boundary
     0.0 0.0
     3600.0 0.0
 
-###`left.bnd`
+### `left.bnd`
 
     # This is the right boundary
     0.0 1.0
@@ -86,6 +86,13 @@ Specify absorbing boundaries for left and right (There is a wal at the top and b
     left=3; # Absorbing bnd
     leftbndfile=ones.txt
 
+## Run the model
+ If you are on windows simply double-click on the executable and in linux launch the binary.
+
+## Things to try
+* What happens when using a different value for theta (1-2.0)
+* What happens when specifying a different type of boundary on the right 
+* What happens when you bring the boundary close to the jet
 
 # Gaussian Wave
 
