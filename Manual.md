@@ -184,7 +184,7 @@ To add rivers add a line per river with the parameters: `river = Fluxfile,xstart
     river = Mulomulo_R.txt,1867052,1867072,3911853,3911873;
 
 ## Wind atm pressure forcing
- 
+
 
 ## Output variables
 
