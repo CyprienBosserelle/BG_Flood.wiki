@@ -7,7 +7,7 @@
   * [Boundaries](#boundaries)
   * [Bottom friction](#bottom-friction)
   * [Rivers and Area discharge](#rivers-and-area-discharge)
-  * [Wind, Atm pressure forcing](wind-atm-pressure-forcing)
+  * [Wind atm pressure forcing](#wind-atm-pressure-forcing)
   * [Output variables](#output-variables)
 
 
