@@ -89,6 +89,10 @@ Specify absorbing boundaries for left and right (There is a wal at the top and b
 ## Run the model
  If you are on windows simply double-click on the executable and in linux launch the binary.
 
+Vorticity output should look like this:
+
+<video src="https://github.com/CyprienBosserelle/BG/blob/development/Examples/Jet/anim_01.mp4" width="320" height="200" controls preload></video>
+
 ## Things to try
 * What happens when using a different value for theta (1-2.0)
 * What happens when specifying a different type of boundary on the right 
