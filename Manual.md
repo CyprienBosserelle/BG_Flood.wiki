@@ -184,8 +184,14 @@ To add rivers add a line per river with the parameters: `river = Fluxfile,xstart
     river = Mulomulo_R.txt,1867052,1867072,3911853,3911873;
 
 ## Wind atm pressure forcing
+### Wind forcing (may contain bugs)
+The hydrodynamics can be forced using a linear wind drag. the linear drag can be influenced with the keyword `Cd`. wind input is defined with the keyword `windfiles=`. There are several ways to use the keyword.
+#### spatially uniform txt file: `windfiles=mywind.txt`
+where `mywind.txt` is a text file with 3 column (time (in s), wind speed (m/s) and wind direction(degree North)). If the gris is in acoordinate system rotated from the north and a `grdalpha` is specified, the wind will be automatically rotated to the grid orientation. 
 
-
+#### Spatially and time varying input `windfiles=mywind.nc?uw,mywind.nc?vw`
+Here two arguments separated with a comma are expected. The first argument is the netcdf file and variable name containing the U component of the wind (Along the X axis) and the second argument is the netcdf file and variable name containing the V component of the wind (Along the Y axis). Both can be in the same netcdf file as in the example. 
+ 
 ## Output variables
 
 ### Snapshot outputs
