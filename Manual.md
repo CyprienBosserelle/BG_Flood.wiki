@@ -7,7 +7,7 @@
   * [Boundaries](#boundaries)
   * [Bottom friction](#bottom-friction)
   * [Rivers and Area discharge](#rivers-and-area-discharge)
-  * [Wind, Atm pressure forcing](Wind,-Atm-pressure-forcing)
+  * [Wind, Atm pressure forcing](wind-atm-pressure-forcing)
   * [Output variables](#output-variables)
 
 
@@ -183,7 +183,7 @@ To add rivers add a line per river with the parameters: `river = Fluxfile,xstart
     river = Votualevu_R.txt,1867430,1867455,3914065,3914090;
     river = Mulomulo_R.txt,1867052,1867072,3911853,3911873;
 
-## Wind, Atm pressure forcing
+## Wind atm pressure forcing
  
 
 ## Output variables
