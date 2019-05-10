@@ -35,7 +35,57 @@ Below is a Julia script to make the bathymetry.
 
 The result is a grid domain looking like this:
 
-You can download the file here
+You can also use the bathy.asc file in the example folder.
+
+## Make Bnd files
+We are going to set the water level to 0.0m on the right and 1.0 on the left and keep it constant. To dio that we create 2 files `right.txt` and `left.bnd`
+
+###`right.bnd`
+
+    # This is the right boundary
+    0.0 0.0
+    3600.0 0.0
+
+###`left.bnd`
+
+    # This is the right boundary
+    0.0 1.0
+    3600.0 1.0
+
+## Set up the `BG_param.txt` file
+First it is good practice to document your parameter file:
+
+    ##############################
+    ## Jet demo
+    # CB 04/05/2019
+
+Then specify the bathymetry file to use. We will use the entire domain and resolution of the file so no need for other parameter for specifying the domain.
+
+    bathy=bathy.asc
+
+Specify the parameter theta to control the numerical diffusion of the model. but first let's leave it to the default.
+
+    theta=1.3;
+
+This is a relatively small model so we can force the netcdf variable to be saved as floats.
+
+    smallnc=0
+
+Sepcify the model duration, output timestep and output file name and variables
+
+    endtime=1800
+    outtimestep=10
+    outfile=Jet_demo.nc
+    outvars=zb,uu,vv,zs,vort;
+
+Specify absorbing boundaries for left and right (There is a wal at the top and bottom so no need to specify any boundary there).
+
+    right = 3; # Absorbing bnd
+    rightbndfile = zeros.txt
+
+    left=3; # Absorbing bnd
+    leftbndfile=ones.txt
+
 
 # Gaussian Wave
 
