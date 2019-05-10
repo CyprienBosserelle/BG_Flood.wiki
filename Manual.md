@@ -174,7 +174,7 @@ Bottom friction is applied implicitly in the model (applied to velocities after 
 
 `frictionmodel = 0` (i.e. Quadratic friction is the default with a uniform friction coefficient `cf = 0.001`. If a uniform friction is required add `cf=` to your `BG_param.txt` with the desired value. `cf` keyword is also used for the z0 of Smart formulation and n of the manning formulation. 
 
-For non-uniform friction parameter use the keyword  `cfmap` or `roughnessmap` and assign an `.asc` or `.nc` file. for nc files you may need to supply the netcdf variable name. e.g. `cfmap=final_rough.nc?zo`. 
+For non-uniform friction parameter use the keyword  `cfmap` or `roughnessmap` and assign an `.asc` or `.nc` file. for nc files you may need to supply the netcdf variable name. e.g. `cfmap=final_rough.nc?zo`. The roughness grid does not need to match the model grid dimension and coarser friction grid will be interpolated to the model grid cells and model cells outside of the forcing domain will be extrapolated (nearest value).
 
 ## Rivers and Area discharge
 At this stage river can only be added to the model as a vertical discharge where the water is added to a square on the model with no velocity.
@@ -190,7 +190,15 @@ The hydrodynamics can be forced using a linear wind drag. the linear drag can be
 where `mywind.txt` is a text file with 3 column (time (in s), wind speed (m/s) and wind direction(degree North)). If the gris is in acoordinate system rotated from the north and a `grdalpha` is specified, the wind will be automatically rotated to the grid orientation. 
 
 #### Spatially and time varying input `windfiles=mywind.nc?uw,mywind.nc?vw`
-Here two arguments separated with a comma are expected. The first argument is the netcdf file and variable name containing the U component of the wind (Along the X axis) and the second argument is the netcdf file and variable name containing the V component of the wind (Along the Y axis). Both can be in the same netcdf file as in the example. 
+Here two arguments separated with a comma are expected. The first argument is the netcdf file and variable name containing the U component of the wind (Along the X axis) and the second argument is the netcdf file and variable name containing the V component of the wind (Along the Y axis). Both can be in the same netcdf file as in the example. Separate netcdf file name and variable name with a `?` similarly to other netcdf input option. The dimension of the wind forcing grid does not need to match the model grid dimension and coarser forcing will be interpolated to the model grid cells and model cells outside of the forcing domain will be extrapolated (nearest value). 
+
+
+### Atmospheric pressure forcing
+Spatially constant atmospheric pressure forcing is not relevant so only spatially varying forcing is feasable. like for the wind this is done through a netcdf file:
+
+`atmpfile=myncfile.nc?atmpres`
+
+The forcing pressure is expected to be in Pa and the effect of the atmospheric pressure gradient is calculated as the difference to a reference pressure `Paref=101300.0` converted to a height using `Pa2m=0..00009916`. If using hPa your will need to also change the reference pressure to `Paref=1013.0` and the conversion parameter to `Pa2m=0.009916`. As with the  wind forcing, the forcing grid does not need to match the model grid dimension and coarser forcing will be interpolated to the model grid cells and model cells outside of the forcing domain will be extrapolated (nearest value). 
  
 ## Output variables
 
