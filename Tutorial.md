@@ -157,6 +157,54 @@ We want to setup a bump in the water level centered in the middle of the bathy. 
     # GMT netcdf variable is "z" by default but the hotstart file needs "zs" for water surface
     gmt("grdmath gauss.nc 1.0 MUL = gauss_zs.nc?zs");
 
+## Make Bnd files
+We are going to set the water level to 0.0m on all 4 sides and keep it constant. To do that we create 1 files `zero.txt`:
+
+    # This is the a boundary
+    0.0 0.0
+    3600.0 0.0
+
+## Set up the `BG_param.txt` file
+First it is good practice to document your parameter file:
+
+    ##############################
+    ## Gaussian bump demo
+    # CB 04/05/2019
+
+Then specify the bathymetry file to use. We will use the entire domain and resolution of the file so no need for other parameter for specifying the domain.
+
+    bathy=bathy.asc
+
+This is a relatively small model so we can force the netcdf variable to be saved as floats.
+
+    smallnc=0
+
+Specify the hotstart file:
+
+    hotstartfile=gauss_zs.nc;
+
+Boundary conditions are all the same :
+
+    right = 3; # Absorbing bnd
+    rightbndfile = zeros.txt
+    
+    top = 3; # Absorbing bnd
+    topbndfile = zeros.txt
+    
+    bot = 3; # Absorbing bnd
+    botbndfile = zeros.txt
+    
+    left=3; # Absorbing bnd
+    leftbndfile=zeros.txt
+
+Time keeping:
+    endtime=20;
+    outtimestep=1;
+
+Output parameters:
+    outfile=Gauss_demo.nc
+    outvars=zb,uu,vv,zs,vort;
+
 # Transpacific tsunami
 
 # River + Rain
