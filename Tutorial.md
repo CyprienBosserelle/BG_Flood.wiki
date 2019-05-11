@@ -81,10 +81,10 @@ Sepcify the model duration, output timestep and output file name and variables
 Specify absorbing boundaries for left and right (There is a wal at the top and bottom so no need to specify any boundary there).
 
     right = 3; # Absorbing bnd
-    rightbndfile = zeros.txt
+    rightbndfile = right.bnd
 
     left=3; # Absorbing bnd
-    leftbndfile=ones.txt
+    leftbndfile = left.txt
 
 ## Run the model
  If you are on windows simply double-click on the executable and in linux launch the binary.
