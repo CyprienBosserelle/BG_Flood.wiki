@@ -198,12 +198,20 @@ Boundary conditions are all the same :
     leftbndfile=zeros.txt
 
 Time keeping:
+
     endtime=20;
     outtimestep=1;
 
 Output parameters:
+
     outfile=Gauss_demo.nc
     outvars=zb,uu,vv,zs,vort;
+
+## Run the model
+
+## Things to try:
+* What happens with different boundary types
+* Try running with double precision. What is the difference?
 
 # Transpacific tsunami
 
