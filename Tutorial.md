@@ -97,8 +97,64 @@ Vorticity output should look like this:
 * What happens when using a different value for theta (1-2.0)
 * What happens when specifying a different type of boundary on the right 
 * What happens when you bring the boundary close to the jet
+* Why is the jet so unstable/asymmetrical? (what are the initial condition like?)
 
 # Gaussian Wave
+This is a great example to test whether there are bugs in the model and how the boundary work.
+
+## Bathymetry
+We start with a flat bathymetry with 0.0 everywhere. You still need a file for that!
+
+Here a couple of suggestion on making the file:
+Using GMT:
+`grdmath -R-5/5/-5/5 -I0.03921 0 MUL = bathy.nc`
+
+Using Julia: See section below with the hotstart file.
+
+In any case you can pick up the file in the example folder.
+
+## Hortstart
+We want to setup a bump in the water level centered in the middle of the bathy. IN the example below this is done using Julia, but it should be easily done in Matlab or Python. Note that the script below also generates a bathymetry file.
+
+
+
+    using GMT
+    
+    xo=-5;
+    yo=-5;
+    
+    nx=16*16;
+    ny=16*16;
+    
+    len=10.0;
+    
+    dx=len/(nx-1);
+    
+    xx=collect(xo:len/(nx-1):(len+xo));
+    yy=collect(yo:len/(ny-1):(len+yo));
+    
+    # Make a bathy file
+    zb=zeros(nx,ny);
+    G = mat2grid(transpose(zb), 1,[xx[1] xx[end] yy[1] yy[end] minimum(zb) maximum(zb) 1 dx dx])
+    gmtwrite("bathy.asc", G; id="ef");
+    
+    #make the hotstart file
+    hh=zeros(nx,ny);
+    for i=1:nx
+        for j=1:ny
+            hh[i,j] = 1.0.+ 1.0.*exp.(-1.0*(xx[i].*xx[i] .+ yy[j].*yy[j]));
+            #hh[i,j] =
+        end
+    end
+    
+    G = mat2grid(transpose(hh), 1,[xx[1] xx[end] yy[1] yy[end] minimum(hh) maximum(hh) 1 dx dx])
+    cmap = grd2cpt(G);      # Compute a colormap with the grid's data range
+    grdimage(G, lw=:thinnest, color=cmap, fmt=:png, show=true)
+    
+    gmtwrite("gauss.asc", G; id="ef");
+    gmtwrite("gauss.nc", G);
+    # GMT netcdf variable is "z" by default but the hotstart file needs "zs" for water surface
+    gmt("grdmath gauss.nc 1.0 MUL = gauss_zs.nc?zs");
 
 # Transpacific tsunami
 
