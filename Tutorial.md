@@ -251,6 +251,24 @@ See matlab file in the folder or simply use:
 In the previous tutorial you have seen how different boundary type let's wave through with minimal reflection. You choose.
 
 ## Time Keeping
+
+    totaltime = 0.000000; # Start time
+    endtime = 54000.000000;
+    outputtimestep = 600.000000;
+
+## Outputs
+
+    outvars = hh,zs,zsmax;
+    # Files
+    outfile = Output_simple_fault.nc;
+    smallnc = 0; #if smallnc==1 all Output are scaled and saved as a short int
+    
+    TSnode = -86.374,-17.984
+    TSOfile = SW_Lima.txt
+
+## Things to try
+* Try changing the model domain and resolution. What happens if part of the domain is outside of the area covered by the bathymetry?
+* Try outputing a time series near Christchurch
   
 # River + Rain
-
+`Soon`
