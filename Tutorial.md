@@ -204,16 +204,26 @@ Time keeping:
 
 Output parameters:
 
+    # Netcdf file for snapshot of the model domain
     outfile=Gauss_demo.nc
     outvars=zb,uu,vv,zs,vort;
+    
+    # Outpout a single txt file with all the model steps at the nearest node to location x=0.0, y=-4.0
+    # This file will contain 5 column: time,zs,hh,uu,vv
+    TSOfile=Southside.txt;
+    TSnode=0.0,-4.0;
 
 ## Run the model
+Plot Southside.txt in your favorite tool.
 
 ## Things to try:
 * What happens with different boundary types
 * Try running with double precision. What is the difference?
 
 # Transpacific tsunami
+This tutorial is the next stat from the Gaussian wave. Here we produce a realistic tsunami and let it propagate across the Pacific.
+
+## Bathy file
 
 # River + Rain
 
