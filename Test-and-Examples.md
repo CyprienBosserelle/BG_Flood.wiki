@@ -1,11 +1,11 @@
 # Verification
 ## Gaussian wave verification
 ### Intro
-This is a basic but common test to verify the integrity of the model equations. This test is also good to show how different type of boundaries reflect waves. 
+This is a basic but common test to verify the integrity of the model equations. This test is also good to show different type of boundaries reflect waves. 
 ### Goal
 * Check that the solution produces symmetrical results
-* Test initial condition
-* Check performance of absorbing boundaries
+* Test hotstart condition
+* Show how different boundary formulation absorb wave
 
 ### Settings
 #### You will need:
