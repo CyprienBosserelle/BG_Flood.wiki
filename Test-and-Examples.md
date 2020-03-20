@@ -13,8 +13,11 @@ This is a basic but common test to verify the integrity of the model equations. 
 * Boundary file(s) (only one is used in the example below)
 * Hotstart file. here only water level is needed to hotstart the water surface (zs)
 
+#### Bathy file
+
 #### BG_param.txt
- 
+    # BG param
+    bathy = 
 
 ### Result
 
