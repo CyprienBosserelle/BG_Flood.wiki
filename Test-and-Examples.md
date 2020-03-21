@@ -31,18 +31,19 @@ This is a basic but common test to verify the integrity of the model equations. 
     # Timekeeping parameters
     CFL = 0.500000;
     outputtimestep = 600.0;
-outvars = zb, hh, uu, vv, hhmax, zs, zsmax;
-endtime = 18000.0;
-left=2;
-right=2;
-top=2;
-bot=2;
-topbndfile=bnbzero.txt;
-botbndfile=bnbzero.txt;
-rightbndfile=bnbzero.txt;
-leftbndfile=bnbzero.txt;
-smallnc=0;
-outfile = Testbed-Gaussian.nc;
+    outvars = zb, hh, uu, vv, hhmax, zs, zsmax;
+    endtime = 18000.0;
+    left=2;
+    right=2;
+    top=2;
+    bot=2;
+    topbndfile=bnbzero.txt;
+    botbndfile=bnbzero.txt;
+    rightbndfile=bnbzero.txt;
+    leftbndfile=bnbzero.txt;
+    smallnc=0;
+    outfile = Testbed-Gaussian.nc;
+
 ### Result
 
 ### Run times
