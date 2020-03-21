@@ -9,7 +9,7 @@ This is a basic but common test to verify the integrity of the model equations. 
 
 ### Settings
 #### You will need:
-* Flat bottom bathymetry file. (jl script; Matlab script; download the file) 
+* Flat bottom bathymetry file. (![jl script](#)) 
 * Boundary file(s) (only one is used in the example below)
 * Hotstart file. here only water level is needed to hotstart the water surface (zs)
 
