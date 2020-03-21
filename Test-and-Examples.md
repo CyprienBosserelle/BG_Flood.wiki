@@ -9,12 +9,13 @@ This is a basic but common test to verify the integrity of the model equations. 
 
 ### Settings
 #### You will need:
-* Flat bottom bathymetry file. (![jl script](#)) 
-* Boundary file(s) (only one is used in the example below)
+* Flat bottom bathymetry file. (See below) 
 * Hotstart file. here only water level is needed to hotstart the water surface (zs)
 
-#### Bathy file
+#### Bathy
 
+#### Initial conditon
+Here we follow a similar initial condition as in [Basilisk](http://basilisk.fr/Tutorial)
 #### BG_param.txt
     bathy = bathy.nc?z;
     # Model controls
