@@ -16,9 +16,33 @@ This is a basic but common test to verify the integrity of the model equations. 
 #### Bathy file
 
 #### BG_param.txt
-    # BG param
-    bathy = 
-
+    bathy = bathy.nc?z;
+    # Model controls
+    gpudevice = 0;
+    spherical = 0;
+    theta=1.3;
+    doubleprecision=1
+    zsinit=0.0
+    hotstartfile=zsinit.nc
+    # Flow parameters
+    eps = 0.00010000;
+    cf=0.0000;
+    frictionmodel = 0
+    # Timekeeping parameters
+    CFL = 0.500000;
+    outputtimestep = 600.0;
+outvars = zb, hh, uu, vv, hhmax, zs, zsmax;
+endtime = 18000.0;
+left=2;
+right=2;
+top=2;
+bot=2;
+topbndfile=bnbzero.txt;
+botbndfile=bnbzero.txt;
+rightbndfile=bnbzero.txt;
+leftbndfile=bnbzero.txt;
+smallnc=0;
+outfile = Testbed-Gaussian.nc;
 ### Result
 
 ### Run times
