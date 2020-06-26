@@ -41,7 +41,11 @@ Model parameters can be modified in the file by specifying the parameter name, t
     #The model has only one required parameter and that is the (level 0) bathymetry grid name
 
 ### General comment about input files
-some parameters expect a filename (e.g. `bathy`). while the model will accept any extension their are a couple of requirement. for spatially varying inputs, you can use `.asc`, `.md` or `.nc`. NetCDF files are recommended expected to have the `.nc` extension. Since NetCDF files can have several variables you can enforce (recommended) the variable being read by appending `?var` to the file name (e.g. `bathy = mybathyfile.nc?z`). 
+some parameters expect a filename (e.g. `bathy`). while the model will accept any extension their are a couple of requirement. For spatially varying inputs, the extension controls how the files is read. You can use ESRI ascii grids `.asc`, mid-depth files `.md` or NetCDF `.nc`. NetCDF files are recommended and expected to have the `.nc` extension. Since NetCDF files can have several variables you can enforce (recommended) the variable being read by appending `?var` to the file name (e.g. `bathy = mybathyfile.nc?z`).
+
+For spatially and temporaly varying input (eg wind or atm pressure) a/multiple NetCDF file with a 3D variable is expected is expected (see [here](#wind-atm-pressure-forcing)).
+
+Where file input is a timeseries 
   
 ## List of Parameters
 Remember that the only required parameter to run the model is the bathymetry file. but if you want to run something fun you will need to specify boundary condition and or initial conditions. A list of the parameter:
