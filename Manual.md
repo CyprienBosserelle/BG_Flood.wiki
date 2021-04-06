@@ -10,7 +10,8 @@
   * [Wind atm pressure forcing](#wind-atm-pressure-forcing)
   * [Output variables](#output-variables)
 
-
+# Conputational mesh
+BG-Flood generates its own mesh based on a reference point, an extent and an initial resolution. The mesh can then be refined/coarsen according to user prescribed criteria.
 
 # Input Parameters
 ## `BG_param.txt`
