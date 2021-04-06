@@ -48,27 +48,24 @@ For spatially and temporally varying input (e.g. wind or atm pressure) a/multipl
 Where file input is a timeseries (e.g. boundary forcing), then the file extension is ignored but a text file is expected.
   
 ## List of Parameters
-Remember that the only required parameter to run the model is the bathymetry file. but if you want to run something fun you will need to specify boundary condition and or initial conditions. A list of the parameter:
-
-| Parameter                       | Definition          | Default Value  |
+Remember that the only required parameter to run the model is the bathymetry file. but if you want to run something fun you will need to specify boundary condition and or initial conditions.
+### Input
+| Parameter (synonyms)                       | Definition          | Default Value  |
 | ------------------------ |:---------------------------------------:| -------------------:|
 | bathy (or depfile)       | Bathy file name. See below for details  | _No Default values_ |
 | gpudevice (or GPUDEVICE) | Define which GPU device to use (use -1 for CPU)     |   0 (default GPU)     |
 | doubleprecision    |  if == 1 use double precision solver and math otherwise use float (much faster)  |    0  |
-| eps    |  model drying height [m]  |    0.0001  |
-| cf    |  model bottom friction (see below for details)  |    0.0001  |
-| Cd    |  Wind drag coefficient  |    0.002  |
 | mask    |  remove blocks from computation where the bathy/topo is larger than mask value (default no area are masked). see below for more details  |    9999.0  |
-| CFL    |  CFL criterium between 0 and 1. Higher values may make the model unstable  |    0.5  |
-| outputtimestep (or  outtimestep)  |  time step between model output in s  |    0.0 (no output)  |
-| endtime    |  time when the model stops s  |    0.0 (model will initialise but not run)  |
-| totaltime    |  time at the start of the model s  |    0.0  |
-| outfile    |  netcdf output file name (if the file already exist a number will be appended to the filename and no file will be overwritten)  |    Output.nc  |
-| outvars   |  List (comma separated) of variable to output to the netcdf file See below for details |    no variable  |
-| TSOfile    |  Filename for timeseries output  |    no output  |
-| TSOnodes    |  Location for timeseries output  |    no nodes  |
-| river |  5 parameters (comma separated) to define Point/area discharge in  the model see below for details |No rivers  |
-| resetmax    | if ==1 reset max variables after each output  |  0  |
+| nx    | Initial/input grid size (number of nodes) in x direction |  0  |
+| ny    | Initial/input grid size (number of nodes) in y direction |  1  |
+| dx    | Initial/input grid resolution ([m] for metric grid  or [decimal degree] for spherical grids) |  0.0  |
+| grdalpha    | grid rotation [degrees clockwise of North for Y axis] |  0.0  |
+| xo    | grid origin in x direction [m] or [decimal degree] if spherical ==1 |  0.0  |
+| yo    | grid origin in y direction [m] or [decimal degree] if spherical ==1 |  0.0  |
+
+### Forcing/Boundary
+| Parameter (synonyms)                       | Definition          | Default Value  |
+| ------------------------ |:---------------------------------------:| -------------------:|
 | leftbndfile    | Specify file holding water level timeseries to apply on the left boundary  |  No file  |
 | rightbndfile    | Specify file holding water level timeseries to apply on the right boundary  |  No file  |
 | botbndfile    | Specify file holding water level timeseries to apply on the bottom boundary  |  No file  |
@@ -77,30 +74,55 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | right    | Specify right boundary type (see below for details) |  1  |
 | bot    | Specify bottom boundary type (see below for details) |  1  |
 | top    | Specify top boundary type (see below for details) |  1  |
-| nx    | Initial/input grid size (number of nodes) in x direction |  0  |
-| ny    | Initial/input grid size (number of nodes) in y direction |  1  |
-| dx    | Initial/input grid resolution ([m] for metric grid  or [decimal degree] for spherical grids) |  0.0  |
-| grdalpha    | grid rotation [degrees clockwise of North for Y axis] |  0.0  |
-| xo    | grid origin in x direction [m] or [decimal degree] if spherical ==1 |  0.0  |
-| yo    | grid origin in y direction [m] or [decimal degree] if spherical ==1 |  0.0  |
-| g    | acceleration of gravity [m/s2]|  9.81  |
-| rho    | fluid density [kg/m3] |  1025.0  |
-| smallnc    | Flag for saving output as short integer. This reduces the size of output file (see scalefactor and addoffset below) |  1  |
-| scalefactor    | Scale factor applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)`  |  0.01  |
-| addoffset    | Offset applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)` |  0.0  |
-| posdown    | switch to tell the modle that input grid is positive down. if podown==1 the input grid will be multiplied by -1.0 to transform to positive up |  0  |
 | initzs (or zsinit)    | Initial water level. The initial water level is calculated as a inverse distance to the value at the boundary use this parameter to define the initial water level if no boundaries or hotstart file are specified (e.g. for a lake) |  -999  |
 | hotstartfile    | Netcdf file containing initial conditions either or a combination of u ,v ,zs ,hh and/or zb |  no file  |
 | deformfile    | Netcdf file containing initial deformation from a tsunami. this deformation is applied to both the topography and water levels (Not Yet Implemented)  |  no file  |
 | hotstep    | Step (in the time dimension?) to read hotstart condition in hotstart file. |  0 (i.e. first)  |
-| spherical    | switch to run the model in spherical (geographical) coordinates. This implies that the computation will occur in double precision  |  0  |
-| Radius    | Earth radius used to calculate spherical grid corrections [m] |  6371220.0  |
 | frictionmodel    | Flag to tell the model which friction model is used. 1: Quadratic (is cf is fixed); 2: Smart 2017 manning style bottom friction safe for very shallow water (in this case the parameter cf is actually z0) |  0  |
 | cfmap or roughnessmap    | Input grid of  either cf or z0 values (the same dimension as the input bathymetry) |  default value  |
 | windfiles   | Wind forcing files containing wind speed in u and v direction. See below for details |  no files  |
 | atmpfile    | Atmospheric forcing file (in netcdf format) containing atmospheric pressure in Pa.  |  no file  |
 | Pa2m    | Conversion between atmospheric pressure changes to water level changes  |  0.00009916  |
 | Paref    | Reference atmospheric pressure in Pa.  |  10130.0  |
+
+### Hydrodynamics
+| Parameter (synonyms)                       | Definition          | Default Value  |
+| ------------------------ |:---------------------------------------:| -------------------:|
+| eps    |  model drying height [m]  |    0.0001  |
+| cf    |  model bottom friction (see below for details)  |    0.0001  |
+| Cd    |  Wind drag coefficient  |    0.002  |
+| CFL    |  CFL criterium between 0 and 1. Higher values may make the model unstable  |    0.5  |
+| river |  5 parameters (comma separated) to define Point/area discharge in  the model see below for details |No rivers  |
+
+### Time keeping
+| Parameter (synonyms)                       | Definition          | Default Value  |
+| ------------------------ |:---------------------------------------:| -------------------:|
+| CFL    |  CFL criterium between 0 and 1. Higher values may make the model unstable  |    0.5  |
+| outputtimestep (or  outtimestep)  |  time step between model output in s  |    0.0 (no output)  |
+| endtime    |  time when the model stops s  |    0.0 (model will initialise but not run)  |
+| totaltime    |  time at the start of the model s  |    0.0  |
+
+
+### Output
+| Parameter (synonyms)                       | Definition          | Default Value  |
+| ------------------------ |:---------------------------------------:| -------------------:|
+| outfile    |  netcdf output file name (if the file already exist a number will be appended to the filename and no file will be overwritten)  |    Output.nc  |
+| outvars   |  List (comma separated) of variable to output to the netcdf file See below for details |    no variable  |
+| TSOfile    |  Filename for timeseries output  |    no output  |
+| TSOnodes    |  Location for timeseries output  |    no nodes  |
+| resetmax    | if ==1 reset max variables after each output  |  0  |
+| smallnc    | Flag for saving output as short integer. This reduces the size of output file (see scalefactor and addoffset below) |  1  |
+| scalefactor    | Scale factor applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)`  |  0.01  |
+| addoffset    | Offset applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)` |  0.0  |
+| posdown    | switch to tell the modle that input grid is positive down. if podown==1 the input grid will be multiplied by -1.0 to transform to positive up |  0  |
+
+### Miscelanious
+| Parameter (synonyms)                       | Definition          | Default Value  |
+| ------------------------ |:---------------------------------------:| -------------------:|
+| g    | acceleration of gravity [m/s2]|  9.81  |
+| rho    | fluid density [kg/m3] |  1025.0  |
+| spherical    | switch to run the model in spherical (geographical) coordinates. This implies that the computation will occur in double precision  |  0  |
+| Radius    | Earth radius used to calculate spherical grid corrections [m] |  6371220.0  |
 
 
 
