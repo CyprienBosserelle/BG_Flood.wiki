@@ -270,5 +270,5 @@ In the previous tutorial you have seen how different boundary type let's wave th
 * Try changing the model domain and resolution. What happens if part of the domain is outside of the area covered by the bathymetry?
 * Try outputing a time series near Christchurch
   
-# River + Rain
-`Soon`
+# River + Rain = Waikanae example
+Here we setup a model of the Waikanae Catchment (on the Kapiti Coast in New Zealand) force the tide on one of the open boundary 
