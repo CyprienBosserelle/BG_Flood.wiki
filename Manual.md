@@ -67,10 +67,6 @@ Remember that the only required parameter to run the model is the bathymetry fil
 ### Forcing/Boundary
 | Parameter (synonyms)                       | Definition          | Default Value  |
 | ------------------------ |:---------------------------------------:| -------------------:|
-| leftbndfile    | Specify file holding water level timeseries to apply on the left boundary  |  No file  |
-| rightbndfile    | Specify file holding water level timeseries to apply on the right boundary  |  No file  |
-| botbndfile    | Specify file holding water level timeseries to apply on the bottom boundary  |  No file  |
-| topbndfile    | Specify file holding water level timeseries to apply on the top boundary  |  No file  |
 | left    | Specify left boundary type (see below for details) |  1  |
 | right    | Specify right boundary type (see below for details) |  1  |
 | bot    | Specify bottom boundary type (see below for details) |  1  |
@@ -110,7 +106,6 @@ Remember that the only required parameter to run the model is the bathymetry fil
 | outfile    |  netcdf output file name (if the file already exist a number will be appended to the filename and no file will be overwritten)  |    Output.nc  |
 | outvars   |  List (comma separated) of variable to output to the netcdf file See below for details |    no variable  |
 | TSOfile    |  Filename for timeseries output  |    no output  |
-| TSOnodes    |  Location for timeseries output  |    no nodes  |
 | resetmax    | if ==1 reset max variables after each output  |  0  |
 | smallnc    | Flag for saving output as short integer. This reduces the size of output file (see scalefactor and addoffset below) |  1  |
 | scalefactor    | Scale factor applied to output before saving as short integer. This follows the COARDS convention: `packed_data_value = nint((unpacked_data_value - add_offset) / scale_factor)`  |  0.01  |
