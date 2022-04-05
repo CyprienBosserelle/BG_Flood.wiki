@@ -16,8 +16,13 @@ The master branch is at stage 4 of development with 5 stage planned as below
 4. Static Block uniform Quad-tree formulation (i.e. adapted mesh at the first step only )
 5. fully adaptive Block uniform Quad-tree formulation  (i.e. basilisk style wavelet refine)
 
-
-
+# How to install
+## From precompiled binaries (Win10 only)
+1. download the zip from any release
+2. unzip into preferred path
+3. Add path to "Path" in environment variables (search for "Edit environment variables for your account")
+4. When updating/upgrading BG_Flood simply repeat 1 and 2
+ 
 # How to use the model
 * [Manual](Manual)
 * Tutorial
