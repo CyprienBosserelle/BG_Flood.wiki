@@ -30,3 +30,11 @@ The master branch is at stage 4 of development with 5 stage planned as below
 
 # How to use/change the code
 * Code map
+
+```mermaid
+  graph TD;
+      A-->B;
+      A-->C;
+      B-->D;
+      C-->D;
+```
