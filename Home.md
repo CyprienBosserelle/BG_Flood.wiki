@@ -1,4 +1,14 @@
 Welcome to the BG-Flood wiki!
+
+Please note that the wiki is now **out-of-date** and will not be updated. 
+
+Instead you can find documentation (work-in-progress) on the [BG_Flood website](https://cyprienbosserelle.github.io/BG_Flood/)
+
+
+***
+
+
+
 # Intro
 BG-Flood is a Shallow Water Equation (SWE) model based on the St Venant formulation of [Basilisk](http://basilisk.fr/) but applied to a Block Uniform Quadtree memory structure on the GPU (based on [Vacondio _et al._](https://dl.acm.org/citation.cfm?id=3031292)).
 
